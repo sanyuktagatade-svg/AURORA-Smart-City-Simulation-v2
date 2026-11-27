@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURORA | Register</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 430px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 15px 40px #0008;
+        }
+
+        .logo {
+            text-align: center;
+            color: var(--accent);
+            font-size: 34px;
+            letter-spacing: 6px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin: 12px 0 28px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: white;
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .register-button:hover {
+            background: #0369a1;
+        }
+
+        .login-link {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 22px;
+        }
+
+        .login-link a {
+            color: var(--accent);
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="register-box">
+
+        <h1 class="logo">AURORA</h1>
+
+        <p class="subtitle">
+            Create Your Smart City Account
+        </p>
+
+        <form id="registerForm">
+
+            <div class="field">
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="password">Create Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="register-button">
+                Create Account
+            </button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <p class="login-link">
+            Already registered?
+            <a href="login.html">Login</a>
+        </p>
+
+    </main>
+
+    <script>
+        document.getElementById("registerForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const password =
+                    document.getElementById("password").value;
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword").value;
+
+                const message =
+                    document.getElementById("message");
+
+                if (password !== confirmPassword) {
+                    message.style.color = "#ef4444";
+                    message.textContent =
+                        "Passwords do not match.";
+                    return;
+                }
+
+                message.style.color = "#38bdf8";
+                message.textContent =
+                    "Registration form validated. Backend connection will be added next.";
+            });
+    </script>
+
+</body>
+</html>
